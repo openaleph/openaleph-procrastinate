@@ -6,7 +6,7 @@ authors = [
     { name = "Simon Wörpel", email = "simon.woerpel@pm.me" },
     { name = "Alex Ștefănescu", email = "alex@dataresearchcenter.org" },
 ]
-license = "AGPLv3+"
+license = "AGPL-3.0-or-later"
 readme = "README.md"
 classifiers = [
     "Intended Audience :: Developers",
