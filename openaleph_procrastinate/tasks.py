@@ -6,7 +6,6 @@ from anystore.logging import get_logger
 from ftm_lakehouse import get_entities as get_lakehouse_entities
 from procrastinate.app import App
 
-from openaleph_procrastinate.exceptions import ErrorHandler
 from openaleph_procrastinate.model import AnyJob, DatasetJob, Job, Status
 from openaleph_procrastinate.payload import unpack_entities
 from openaleph_procrastinate.settings import OpenAlephSettings
@@ -20,14 +19,13 @@ PENDING_FLUSH = "pending_flush"
 
 def unpack_job(data: dict[str, Any]) -> AnyJob:
     """Unpack a payload to a job"""
-    with ErrorHandler(log):
-        payload = data.get("payload")
-        if isinstance(payload, dict) and "entities" in payload:
-            entities = unpack_entities(payload["entities"])
-            data = {**data, "payload": {**payload, "entities": entities}}
-        if "dataset" in data:
-            return DatasetJob(**data)
-        return Job(**data)
+    payload = data.get("payload")
+    if isinstance(payload, dict) and "entities" in payload:
+        entities = unpack_entities(payload["entities"])
+        data = {**data, "payload": {**payload, "entities": entities}}
+    if "dataset" in data:
+        return DatasetJob(**data)
+    return Job(**data)
 
 
 def handle_trace(

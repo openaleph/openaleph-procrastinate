@@ -66,7 +66,8 @@ def patch_procrastinate_logging():
     contain entity data. This patch:
     1. Shortens call_string to just task_name[id]
     2. Strips the full payload from log_context()
-    3. Promotes dataset/entity/hash summary to top-level structlog kwargs
+    3. Promotes queue, task and the dataset/entity/hash summary to top-level
+       log fields, named as in `Job.log` (so they become Sentry tags)
     """
     from procrastinate.jobs import Job
     from procrastinate.worker import Worker
@@ -94,8 +95,8 @@ def patch_procrastinate_logging():
             self, action=action, context=context, job_result=job_result, **kwargs
         )
         if context:
-            extra["task_name"] = context.job.task_name
-            extra["queue_name"] = context.job.queue
+            extra["task"] = context.job.task_name
+            extra["queue"] = context.job.queue
             extra.update(extract_job_summary(context.job.task_kwargs))
         return extra
 

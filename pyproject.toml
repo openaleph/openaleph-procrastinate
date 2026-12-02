@@ -6,7 +6,7 @@ authors = [
     { name = "Simon Wörpel", email = "simon.woerpel@pm.me" },
     { name = "Alex Ștefănescu", email = "alex@dataresearchcenter.org" },
 ]
-license = "AGPLv3+"
+license = "AGPL-3.0-or-later"
 readme = "README.md"
 classifiers = [
     "Intended Audience :: Developers",
@@ -23,7 +23,7 @@ dependencies = [
     "pydantic-settings (>=2.16.3,<3.0.0)",
     "followthemoney (>=4.11.3,<5.0.0)",
     "ftmq (>=5.3.3,<6.0.0)",
-    "anystore[putfs,s3] (>=1.5.8,<2.0.0)",
+    "anystore[putfs,s3,sentry] @ git+https://github.com/dataresearchcenter/anystore",
     "cachetools (<6)",
     "psycopg (>=3.3.9,<4.0.0)",
     "psycopg-pool (>=3.3.3,<4.0.0)",
