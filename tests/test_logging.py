@@ -1,3 +1,7 @@
+from types import SimpleNamespace
+
+from procrastinate.worker import Worker
+
 from openaleph_procrastinate.logging import (
     extract_job_summary,
     patch_procrastinate_logging,
@@ -78,3 +82,11 @@ def test_patch_procrastinate_logging():
     assert ctx["dataset"] == "investigation"
     assert ctx["entities_count"] == 2
     assert ctx["entity_ids"] == ["ent-1", "ent-2"]
+
+    worker = SimpleNamespace(worker_name="worker", worker_id=1, queues=None)
+    extra = Worker._log_extra(
+        worker, action="job_error", context=SimpleNamespace(job=job), job_result=None
+    )
+    assert extra["queue"] == "test-queue"
+    assert extra["task"] == "mylib.tasks.process"
+    assert extra["dataset"] == "investigation"

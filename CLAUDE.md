@@ -69,7 +69,7 @@ cd e2e && PROCRASTINATE_DB_URI=postgresql://... PYTHONPATH=../ bash ./test.sh
 - **`payload.py`** - `pack_entities` / `unpack_entities`: `payload.entities` is stored as a zstd compressed orjson string (base64, as `args` is jsonb), packed in `Job.defer`, unpacked in `unpack_job`; a plain list passes through
 - **`tracer.py`** - Optional per-entity status tracking in an anystore store (redis preferred), wired via `@task(..., tracer_uri=...)`
 - **`util.py`** - Entity reducers (`make_stub_entity`, `make_file_entity`) and batched Page-fragment lookup
-- **`exceptions.py`** - `InvalidJob`, `ArchiveFileNotFound`, and the `ErrorHandler` context manager (re-raises when `DEBUG`)
+- **`exceptions.py`** - `InvalidJob`, `ArchiveFileNotFound`. The CLI wraps commands in `anystore.cli.ErrorHandler`; a failing job is logged (and reported to Sentry) by procrastinate itself
 - **`logging.py`** - Patches procrastinate's job logging to drop full payload reprs and promote dataset/entity summaries to structlog fields
 - **`cli.py`** - typer CLI, exposed as the `openaleph-procrastinate` entrypoint
 - **`manage/`** - `db.py` (`Db` schema manager: procrastinate migrations tracked in `openaleph_procrastinate_migrations`, generated `dataset`/`batch`/`created_at`/`updated_at` columns, dropped worker FK, custom prune-stalled-workers function, indexes, optimized fetch function), `sql.py` (SQL constants), `status.py` (job status aggregation)
