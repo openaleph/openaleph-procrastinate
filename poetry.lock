@@ -415,7 +415,7 @@ rigour = ">=2.6.2,<3.0.0"
 s3fs = {version = ">2023.10,<2027", optional = true}
 sentry-sdk = {version = ">=3.0.0,<4.0.0", optional = true}
 structlog = ">=22.0.0"
-typer = ">=0.29.3"
+typer = ">=0.29.2"
 uuid7 = ">=0.1.0,<0.2.0"
 
 [package.extras]
@@ -430,8 +430,8 @@ sql = ["sqlalchemy (>=2.1.9,<3.0.0)"]
 [package.source]
 type = "git"
 url = "https://github.com/dataresearchcenter/anystore"
-reference = "HEAD"
-resolved_reference = "b7c4473c817a94792a2c52814f807c8f9bee1834"
+reference = "feat/sentry"
+resolved_reference = "c496bf2db9be25ef7d5671e24be1e08666020980"
 
 [[package]]
 name = "arro3-core"
@@ -7582,4 +7582,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<3.15"
-content-hash = "2e0702cc5275c8f37137b464a9af083fa083416f01dec0610bec187eede0a340"
+content-hash = "e927571df9d88c764db93ebea8135fc7bd925b4f38415807c8c1fbcf24ab5fe2"
