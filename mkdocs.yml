@@ -17,6 +17,8 @@ nav:
     - repository: reference/repository.md
     - settings: reference/settings.md
     - manage: reference/manage.md
+    - lakehouse: reference/lakehouse.md
+  - Changelog: changelog.md
 theme:
   name: material
   logo: https://darcdn.et/openaleph/Logo/RGB/Open-Aleph-Logo-RGB-Square-Neg.svg
