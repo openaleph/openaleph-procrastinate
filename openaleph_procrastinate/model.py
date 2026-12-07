@@ -98,6 +98,7 @@ class Job(JobModel):
         app: App,
         priority: int | None = None,
         queueing_lock: str | None = None,
+        schedule_in: int | None = None,
     ) -> bool:
         """Defer this job.
 
@@ -106,6 +107,7 @@ class Job(JobModel):
             priority: Job priority
             queueing_lock: Refuse the job while one with the same lock is still
                 waiting in the queue
+            schedule_in: Don't run the job before this many seconds from now
 
         Returns:
             Whether the job was deferred
@@ -121,6 +123,7 @@ class Job(JobModel):
                 queue=self.queue,
                 priority=priority or get_priority(),
                 queueing_lock=queueing_lock,
+                schedule_in={"seconds": schedule_in} if schedule_in else None,
             ).defer(**data)
         except AlreadyEnqueued:
             self.log.info("Already queued, not deferring again", lock=queueing_lock)

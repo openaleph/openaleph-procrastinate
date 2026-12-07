@@ -1,5 +1,5 @@
 from collections import defaultdict
-from typing import Generator
+from typing import Generator, Iterable
 
 from openaleph_procrastinate.manage.db import get_db
 from openaleph_procrastinate.model import (
@@ -82,3 +82,17 @@ def get_batch_status(
     for status in get_dataset_status(dataset, batch, active_only).batches:
         return status
     return BatchStatus(name=batch)
+
+
+def is_dataset_busy(dataset: str, queues: Iterable[str]) -> bool:
+    """Whether the dataset has jobs in 'todo' or 'doing' in any of the queues.
+    Scheduled jobs count as 'todo'."""
+    db = get_db()
+    for queue in queues:
+        for status in ("todo", "doing"):
+            for row in db.iterate_status(
+                dataset, queue=queue, status=status, active_only=False
+            ):
+                if row[5]:
+                    return True
+    return False

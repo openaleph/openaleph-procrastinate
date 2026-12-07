@@ -1,10 +1,10 @@
 import random
-from typing import TYPE_CHECKING, Self
+from typing import TYPE_CHECKING, Any, Self
 from urllib.parse import urlparse
 
 from anystore.logging import get_logger
 from anystore.types import Uri
-from pydantic import AliasChoices, Field, model_validator
+from pydantic import AliasChoices, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 if TYPE_CHECKING:
@@ -58,6 +58,26 @@ class ServiceSettings(BaseSettings):
         from openaleph_procrastinate.tracer import get_tracer
 
         return get_tracer(dataset, self.queue, self.task, uri)
+
+
+class MakeSettings(ServiceSettings):
+    """Settings for the lakehouse `make` stage, see
+    [`make`][openaleph_procrastinate.lakehouse.make]"""
+
+    wait: list[str] | None = None
+    """Queues whose pending jobs for the dataset hold `make` back, comma
+    separated in env (`OPENALEPH_MAKE_WAIT=ingest,analyze,translate`). Default:
+    the configured ingest and analyze queues"""
+
+    interval: int = 300
+    """Seconds until the next check while the dataset is busy"""
+
+    @field_validator("wait", mode="before")
+    @classmethod
+    def split_wait(cls, value: Any) -> Any:
+        if isinstance(value, str):
+            return [q.strip() for q in value.split(",") if q.strip()] or None
+        return value
 
 
 class DeferSettings(BaseSettings):
@@ -194,6 +214,11 @@ class DeferSettings(BaseSettings):
         min_priority=101,
     )
     """openaleph cancel dataset processing"""
+
+    make: MakeSettings = MakeSettings(
+        queue="lakehouse", task="openaleph_procrastinate.lakehouse.make", max_retries=0
+    )
+    """ftm-lakehouse make, once the dataset's pending work is done"""
 
 
 class OpenAlephSettings(BaseSettings):
