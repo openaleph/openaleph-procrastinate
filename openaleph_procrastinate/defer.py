@@ -315,6 +315,39 @@ def cancel_dataset(app: App, dataset: str, **context: Any) -> None:
         job.defer(app, priority)
 
 
+def make(
+    app: App, dataset: str, schedule_in: int | None = None, **context: Any
+) -> bool:
+    """
+    Defer a job to run `ftm-lakehouse make` for the dataset once its pending
+    work in the `OPENALEPH_MAKE_WAIT` queues is done, see
+    [`make`][openaleph_procrastinate.lakehouse.make].
+    It will only deferred if `OPENALEPH_MAKE_DEFER=1` (the default)
+
+    Not deferred while a job for the dataset is still waiting in the queue.
+
+    Args:
+        app: The procrastinate app instance
+        dataset: The ftm dataset
+        schedule_in: Run the job not before this many seconds from now
+        context: Additional job context
+
+    Returns:
+        Whether the job was deferred
+    """
+    if not tasks.make.defer:
+        return False
+    job = DatasetJob(
+        dataset=dataset,
+        queue=tasks.make.queue,
+        task=tasks.make.task,
+        payload={"context": ensure_dict(context)},
+    )
+    priority = get_priority(context, tasks.make.get_priority())
+    lock = f"{tasks.make.task}:{dataset}"
+    return job.defer(app, priority, lock, schedule_in)
+
+
 def transcribe(
     app: App, dataset: str, entities: Iterable[EntityProxy], **context: Any
 ) -> None:
