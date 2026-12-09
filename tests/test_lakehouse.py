@@ -42,7 +42,7 @@ def busy(monkeypatch, value: bool) -> list:
 def run(**context) -> None:
     job = DatasetJob(
         dataset="test",
-        queue="lakehouse",
+        queue="openaleph-procrastinate",
         task="openaleph_procrastinate.lakehouse.make",
         payload={"context": context},
     )
@@ -55,7 +55,7 @@ def test_make_defer_schedules_and_dedupes(app):
     assert defer.make(app, "other") is True
     rows = list(app.connector.jobs.values())
     assert len(rows) == 2
-    assert rows[0]["queue_name"] == "lakehouse"
+    assert rows[0]["queue_name"] == "openaleph-procrastinate"
     assert rows[0]["scheduled_at"] > datetime.now(UTC) + timedelta(seconds=290)
     assert rows[1]["scheduled_at"] is None
 
@@ -78,7 +78,9 @@ def test_make_requeues_while_busy(app, made, monkeypatch):
 
 
 def test_make_wait_queues(monkeypatch):
-    monkeypatch.setattr(defer.tasks.make, "wait", ["ingest", "translate", "lakehouse"])
+    monkeypatch.setattr(
+        defer.tasks.make, "wait", ["ingest", "translate", "openaleph-procrastinate"]
+    )
     assert lakehouse.get_wait_queues() == ["ingest", "translate"]
     monkeypatch.setattr(defer.tasks.ingest, "queue", "ingest-prio")
     monkeypatch.setattr(defer.tasks.make, "wait", None)

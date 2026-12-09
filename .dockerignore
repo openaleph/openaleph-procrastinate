@@ -1,0 +1,11 @@
+*
+!requirements.txt
+!pyproject.toml
+!setup.py
+!VERSION
+!README.md
+!LICENSE
+!NOTICE
+!openaleph_procrastinate
+**/__pycache__
+**/*.py[cod]
