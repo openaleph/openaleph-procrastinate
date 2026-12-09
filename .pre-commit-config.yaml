@@ -74,6 +74,12 @@ repos:
       - id: poetry-check
       - id: poetry-lock
 
+  - repo: https://github.com/python-poetry/poetry-plugin-export
+    rev: 1.10.2
+    hooks:
+      - id: poetry-export
+        args: ["--without-hashes", "-o", "requirements.txt"]
+
   - repo: https://github.com/commitizen-tools/commitizen
     rev: v4.20.1
     hooks:

@@ -18,6 +18,7 @@ DEFAULT_DB_URI = "sqlite:///:memory:"
 
 OPENALEPH_QUEUE = "openaleph"
 OPENALEPH_MANAGEMENT_QUEUE = "openaleph-management"
+OPENALEPH_PROCRASTINATE_QUEUE = "openaleph-procrastinate"
 
 
 class ServiceSettings(BaseSettings):
@@ -216,7 +217,9 @@ class DeferSettings(BaseSettings):
     """openaleph cancel dataset processing"""
 
     make: MakeSettings = MakeSettings(
-        queue="lakehouse", task="openaleph_procrastinate.lakehouse.make", max_retries=0
+        queue=OPENALEPH_PROCRASTINATE_QUEUE,
+        task="openaleph_procrastinate.lakehouse.make",
+        max_retries=0,
     )
     """ftm-lakehouse make, once the dataset's pending work is done"""
 

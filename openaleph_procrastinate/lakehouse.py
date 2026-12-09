@@ -15,8 +15,11 @@ Run the worker:
 Example:
     ```bash
     export PROCRASTINATE_APP=openaleph_procrastinate.lakehouse.app
-    procrastinate worker -q lakehouse
+    procrastinate worker -q openaleph-procrastinate
     ```
+
+The docker image `ghcr.io/openaleph/openaleph-procrastinate` runs this worker
+by default; it needs `PROCRASTINATE_DB_URI` and `LAKEHOUSE_URI`.
 """
 
 from anystore.logging import get_logger
