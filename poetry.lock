@@ -2125,20 +2125,18 @@ name = "ftm-lakehouse"
 version = "0.11.3"
 description = "Data standard, storage and retrieval for structured and unstructured FollowTheMoney data"
 optional = false
-python-versions = "<3.15,>=3.12"
+python-versions = ">=3.12,<3.15"
 groups = ["main"]
-files = [
-    {file = "ftm_lakehouse-0.11.3-py3-none-any.whl", hash = "sha256:8b233cfd81ab7fa9d2729e8f894dd706783b587721e0420cb16def5ec3b13226"},
-    {file = "ftm_lakehouse-0.11.3.tar.gz", hash = "sha256:2a86a73a643ffd9b5ff90465bba440c6f49794bb43a519991e99f811e4f2d091"},
-]
+files = []
+develop = false
 
 [package.dependencies]
-adbc-driver-postgresql = {version = ">=1.12.0,<2.0.0", optional = true, markers = "extra == \"postgres\""}
+adbc-driver-postgresql = {version = ">=1.12.0,<2.0.0", optional = true}
 anystore = {version = ">=1.7.1,<2.0.0", extras = ["sentry"]}
 followthemoney = ">=4.11.3,<5.0.0"
 ftmq = {version = ">=5.5.0,<6.0.0", extras = ["lake"]}
 httpx = ">=0.28.1,<0.29.0"
-psycopg = {version = ">=3.3.9,<4", extras = ["binary"], optional = true, markers = "extra == \"postgres\""}
+psycopg = {version = ">=3.3.9,<4", extras = ["binary"], optional = true}
 zfs-agent = ">=0.0.1,<0.0.2"
 
 [package.extras]
@@ -2148,6 +2146,12 @@ gcs = ["gcsfs (>2024.2.0)"]
 http = ["aiohttp (!=4.0.0a0,!=4.0.0a1)"]
 postgres = ["adbc-driver-postgresql (>=1.12.0,<2.0.0)", "psycopg[binary] (>=3.3.9,<4)"]
 s3 = ["s3fs (>2024.2.0)"]
+
+[package.source]
+type = "git"
+url = "https://github.com/openaleph/ftm-lakehouse.git"
+reference = "HEAD"
+resolved_reference = "42c691002889c8faf095c021bef1813266371c21"
 
 [[package]]
 name = "ftmq"
@@ -7693,4 +7697,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<3.15"
-content-hash = "17720cdf18540d638e7605a5b55be407d6fd90f6f194ef1df30dad1ade93ea4a"
+content-hash = "f9294338c9989d60356d64e53cda48e211f3b1e8d2b5598c2af8447674789cba"
