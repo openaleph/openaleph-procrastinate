@@ -41,7 +41,7 @@ Repository = "https://github.com/openaleph/openaleph-procrastinate"
 Issues = "https://github.com/openaleph/openaleph-procrastinate/issues"
 
 [tool.poetry.group.dev.dependencies]
-pytest = "^9.0.3"
+pytest = "^9.2.0"
 pytest-cov = "^7.1.0"
 black = "^26.5.0"
 isort = "^9.0.1"
