@@ -26,7 +26,7 @@ dependencies = [
     "anystore[putfs,s3,sentry] (>=1.7.1,<2.0.0)",
     "cachetools (<9)",
     "psycopg (>=3.3.10,<4.0.0)",
-    "psycopg-pool (>=3.3.3,<4.0.0)",
+    "psycopg-pool (>=3.3.4,<4.0.0)",
     "ftm-lakehouse[postgres] @ git+https://github.com/openaleph/ftm-lakehouse.git",
     "openaleph-servicelayer (>=1.26.0,<2.0.0)",
 ]
