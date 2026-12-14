@@ -75,6 +75,12 @@ class Archive(Protocol):
 
     def open(self, content_hash: str) -> ContextManager[VirtualIO]: ...
 
+    def put_txt(self, content_hash: str, text: str, origin: str) -> None: ...
+
+    def put_pages(
+        self, content_hash: str, pages: Iterable[str], origin: str
+    ) -> None: ...
+
     def healthz(self) -> None: ...
 
 
@@ -123,6 +129,12 @@ class ServicelayerArchive:
             content_hash, file_name, str(temp_path)
         )
         return path
+
+    def put_txt(self, content_hash: str, text: str, origin: str) -> None:
+        """Extracted text is only stored in the lakehouse."""
+
+    def put_pages(self, content_hash: str, pages: Iterable[str], origin: str) -> None:
+        """Extracted text is only stored in the lakehouse."""
 
     def healthz(self) -> None:
         try:
@@ -194,6 +206,15 @@ class LakehouseArchive:
         self._ensure_exists(content_hash)
         uri = self._archive.to_uri(content_hash)
         return open_virtual(uri, algorithm=LAKEHOUSE_CHECKSUM)
+
+    def put_txt(self, content_hash: str, text: str, origin: str) -> None:
+        """Store the extracted text of a file next to its blob."""
+        self._archive.put_txt(content_hash, text, origin=origin)
+
+    def put_pages(self, content_hash: str, pages: Iterable[str], origin: str) -> None:
+        """Store the extracted text of a paged file next to its blob, with an
+        index to read single pages by."""
+        self._archive.put_pages(content_hash, pages, origin=origin)
 
     def healthz(self) -> None:
         self._archive._tags.set("healthz")

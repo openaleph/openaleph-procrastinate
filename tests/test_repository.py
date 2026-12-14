@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 from followthemoney import model
+from ftm_lakehouse import get_archive as get_lakehouse_archive
 from ftm_lakehouse.repository.factories import clear_caches as lakehouse_clear_caches
 from moto import mock_aws
 
@@ -104,6 +105,23 @@ def test_archive_miss(backend, tmp_path):
     with pytest.raises(ArchiveFileNotFound):
         with store.open(MISSING):
             pass
+
+
+def test_archive_text(backend, fixtures_path, tmp_path):
+    """Extracted text lands next to the blob in the lakehouse and nowhere in
+    the legacy archive"""
+    store = repository.get_archive(DATASET)
+    checksum = store.archive_file(fixtures_path / "hello.txt")
+    paged = tmp_path / "paged.txt"
+    paged.write_text("paged")
+    other = store.archive_file(paged)
+    assert store.put_txt(checksum, "hello", origin="ingest") is None
+    assert store.put_pages(other, ["one", "two"], origin="ingest") is None
+    if backend == "lakehouse":
+        archive = get_lakehouse_archive(DATASET)
+        assert archive.get_txt(checksum, origin="ingest") == "hello"
+        assert archive.get_page(other, 2, origin="ingest") == "two"
+        assert archive.get_txt(other, origin="ingest") == "one\ftwo"
 
 
 def test_archive_healthz(backend):
