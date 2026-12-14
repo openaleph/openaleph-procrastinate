@@ -24,7 +24,7 @@ dependencies = [
     "followthemoney (>=4.11.3,<5.0.0)",
     "ftmq (>=5.5.0,<6.0.0)",
     "anystore[putfs,s3,sentry] (>=1.7.0,<2.0.0)",
-    "cachetools (<6)",
+    "cachetools (<9)",
     "psycopg (>=3.3.9,<4.0.0)",
     "psycopg-pool (>=3.3.3,<4.0.0)",
     "ftm-lakehouse[postgres] (>=0.11.3,<0.12.0)",
