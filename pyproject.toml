@@ -22,7 +22,7 @@ dependencies = [
     "pydantic (>=2.14.4,<3.0.0)",
     "pydantic-settings (>=2.16.4,<3.0.0)",
     "followthemoney (>=4.11.3,<5.0.0)",
-    "ftmq (>=5.5.0,<6.0.0)",
+    "ftmq (>=5.5.1,<6.0.0)",
     "anystore[putfs,s3,sentry] (>=1.7.1,<2.0.0)",
     "cachetools (<9)",
     "psycopg (>=3.3.10,<4.0.0)",
