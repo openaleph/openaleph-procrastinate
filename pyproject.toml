@@ -58,7 +58,7 @@ rich = "<16"
 moto = { extras = ["server"], version = "^5.2.7" }
 pyaml = ">=25,<=30"
 zensical = "^0.1.6"
-mkdocstrings-python = "^2.0.11"
+mkdocstrings-python = "^2.0.12"
 
 [[tool.mypy.overrides]]
 # neither ships a `py.typed` marker
